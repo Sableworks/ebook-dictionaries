@@ -246,8 +246,16 @@ def build_one(
     ]
     print("  running pyglossary…")
     subprocess.check_call(cmd)
+    # Ensure KindleGen can resolve the stylesheet referenced by XHTML
+    for css in mobi_dir.rglob("style.css"):
+        if css.stat().st_size == 0:
+            css.write_text('@charset "UTF-8";\n', encoding="utf-8")
+    for oebps in mobi_dir.rglob("OEBPS"):
+        css = oebps / "style.css"
+        if not css.exists():
+            css.write_text('@charset "UTF-8";\n', encoding="utf-8")
     # pyglossary/kindlegen may leave content.mobi beside opf
-    produced = list(mobi_dir.rglob("*.mobi"))
+    produced = [p for p in mobi_dir.rglob("*.mobi") if p.is_file()]
     if not produced:
         raise SystemExit(f"No .mobi produced for {stem}")
     # Prefer the named output; else largest mobi
