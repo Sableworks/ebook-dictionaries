@@ -1,0 +1,91 @@
+name: Build Kindle MOBI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - cursor/platform-pocketbook-kindle-a1f2
+    paths:
+      - "scripts/build_kindle_mobi.py"
+      - "scripts/vendor/kindlegen"
+      - ".github/workflows/build-kindle.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pyglossary + lxml
+        run: |
+          python -m pip install --upgrade pip
+          pip install "pyglossary[full]" lxml
+
+      - name: Install KindleGen
+        run: |
+          set -euo pipefail
+          sudo install -m 755 scripts/vendor/kindlegen /usr/local/bin/kindlegen
+          # IA-32 loader for the static i386 binary on amd64 hosts
+          sudo dpkg --add-architecture i386 || true
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libc6-i386 || sudo apt-get install -y -qq qemu-user-static
+          kindlegen 2>&1 | head -8 || true
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.x"
+
+      - name: Build pbdt (linux)
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://codeberg.org/datyoma/pbdt.git /tmp/pbdt-src
+          cd /tmp/pbdt-src
+          CGO_ENABLED=0 go build -o /tmp/pbdt-bin .
+          /tmp/pbdt-bin --help | head -3
+
+      - name: Extract pre-hybrid PocketBook sources
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kindle-src
+          # Full-form packs before hybrid-D stemming (needed for Kindle lookup)
+          SRC_REV=0e439f9896606a4a723bbafb9509be3502b02eb0
+          for f in \
+            Angielsko-Polski.dic Polsko-Angielski.dic \
+            Niemiecko-Polski.dic Polsko-Niemiecki.dic \
+            Francusko-Polski.dic Polsko-Francuski.dic \
+            Hiszpansko-Polski.dic Polsko-Hiszpanski.dic
+          do
+            git show "${SRC_REV}:dictionaries/${f}" > "/tmp/kindle-src/${f}"
+            ls -lh "/tmp/kindle-src/${f}"
+          done
+
+      - name: Build all Kindle .mobi packs
+        env:
+          PBDT_BIN: /tmp/pbdt-bin
+          KINDLEGEN_BIN: /usr/local/bin/kindlegen
+          KINDLE_SRC_DIR: /tmp/kindle-src
+          KINDLE_WORK_DIR: /tmp/kindle-build
+          KINDLE_OUT_DIR: ${{ github.workspace }}/dictionaries/kindle
+        run: |
+          set -euo pipefail
+          mkdir -p "$KINDLE_OUT_DIR"
+          python3 scripts/build_kindle_mobi.py
+          ls -lh dictionaries/kindle/
+
+      - name: Upload Kindle packs
+        uses: actions/upload-artifact@v4
+        with:
+          name: kindle-mobi-packs
+          path: dictionaries/kindle/
+          if-no-files-found: error
+          retention-days: 14
