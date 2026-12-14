@@ -1,6 +1,6 @@
 # Attribution — e-reader dictionaries (Sableworks)
 
-Files in [`dictionaries/`](dictionaries/) (`.dic` / SDIC format for ebook readers) contain **lexical content** from open projects.
+Files in [`dictionaries/pocketbook/`](dictionaries/pocketbook/) (`.dic` / SDIC) and [`dictionaries/kindle/`](dictionaries/kindle/) (`.mobi`) contain **lexical content** from open projects.
 
 **Packaging:** Sableworks · created by Mateusz Blumensztajn  
 **Site:** https://sableworks.github.io/ebook-dictionaries/  
@@ -10,7 +10,7 @@ Files in [`dictionaries/`](dictionaries/) (`.dic` / SDIC format for ebook reader
 
 **Creative Commons Attribution–ShareAlike (CC BY-SA)** — following the upstream licenses below.
 
-When redistributing the `.dic` files or substantial extracts:
+When redistributing the `.dic` / `.mobi` files or substantial extracts:
 
 1. Credit the sources (Wiktionary / Kaikki / FreeDict — as listed below).
 2. Keep ShareAlike terms where required by upstream CC BY-SA.
