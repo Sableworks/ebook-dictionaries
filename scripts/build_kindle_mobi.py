@@ -242,7 +242,7 @@ def build_one(
         "--indirect",
         f"--source-lang={src_lang}",
         f"--target-lang={tgt_lang}",
-        f"--write-options=kindlegen_path={kindlegen}",
+        f"--write-options=kindlegen_path={kindlegen};spellcheck=False;keep=1",
     ]
     print("  running pyglossary…")
     subprocess.check_call(cmd)
