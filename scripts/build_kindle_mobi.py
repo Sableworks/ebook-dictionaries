@@ -8,6 +8,7 @@ import html
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import xml.sax.saxutils as xu
@@ -263,7 +264,201 @@ def build_one(
     src_mobi = produced[0]
     out_mobi.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(src_mobi, out_mobi)
+    repair_kindle_ordt(out_mobi)
     print(f"  wrote {out_mobi} ({out_mobi.stat().st_size/1e6:.2f} MB)")
+
+
+INDX_FIELDS = (
+    ["len", "nul1", "type", "gen", "start", "count", "code", "lng", "total", "ordt", "ligt", "nligt", "ncncx"]
+    + [f"u{i}" for i in range(27)]
+    + ["ocnt", "oentries", "ordt1", "ordt2", "tagx"]
+)
+
+
+def _palm_records(data: bytes) -> list[tuple[int, int]]:
+    nrec = struct.unpack_from(">H", data, 76)[0]
+    offs = [struct.unpack_from(">I", data, 78 + i * 8)[0] for i in range(nrec)]
+    offs.append(len(data))
+    return list(zip(offs, offs[1:]))
+
+
+def _indx_header(buf: bytes) -> dict[str, int] | None:
+    if not buf.startswith(b"INDX") or len(buf) < 4 * (len(INDX_FIELDS) + 1):
+        return None
+    vals = struct.unpack(f">{len(INDX_FIELDS)}I", buf[4 : 4 * (len(INDX_FIELDS) + 1)])
+    return dict(zip(INDX_FIELDS, vals))
+
+
+def repair_kindle_ordt(mobi_path: Path) -> None:
+    """Make headwords with ß searchable in a KindleGen dictionary index.
+
+    KindleGen stores ß as a private control slot plus an extra "s". The article
+    text is fine, but tapping Straße / groß / Fuß finds nothing. Map that slot
+    to U+00DF and drop the extra s from each index key.
+    """
+    data = bytearray(mobi_path.read_bytes())
+    spans = _palm_records(data)
+    fixed_keys = 0
+    for rec_i, (start, end) in enumerate(spans):
+        buf = data[start:end]
+        hdr = _indx_header(buf)
+        if not hdr or hdr["ordt2"] <= 0 or hdr["oentries"] < 160:
+            continue
+        if buf[hdr["ordt2"] : hdr["ordt2"] + 4] != b"ORDT":
+            continue
+        base = hdr["ordt2"] + 4
+        units = [
+            struct.unpack_from(">H", buf, base + i * 2)[0]
+            for i in range(hdr["oentries"])
+        ]
+        if 0x00DF in units or 0x00E4 not in units:
+            continue
+        slot = next((i for i, u in enumerate(units) if u == 0x05), None)
+        if slot is None:
+            continue
+        s_byte = next(i for i, u in enumerate(units) if u == ord("s"))
+        needle = bytes((0x00, slot, 0x00, s_byte))
+        repl = bytes((0x00, slot))
+        if not _eszett_markers_match_articles(data, spans, rec_i, hdr, units, needle, repl):
+            continue
+        n = _strip_eszett_marker(data, spans, rec_i, hdr, needle, repl)
+        if not n:
+            continue
+        struct.pack_into(">H", data, start + base + slot * 2, 0x00DF)
+        fixed_keys += n
+    if fixed_keys:
+        mobi_path.write_bytes(data)
+        print(f"  repaired ß lookup for {fixed_keys} headwords")
+    else:
+        print("  Kindle index alphabet already maps ß")
+
+
+def _text_vwi(buf: bytes, offset: int) -> int:
+    value = 0
+    while offset < len(buf):
+        v = buf[offset]
+        offset += 1
+        value = (value << 7) | (v & 0x7F)
+        if v & 0x80:
+            return value
+    return value
+
+
+def _rawml(data: bytes, spans: list[tuple[int, int]]) -> bytes | None:
+    rec0 = data[spans[0][0] : spans[0][1]]
+    comp, _, _, rec_count, _, _ = struct.unpack_from(">HHIHHH", rec0, 0)
+    if comp != 1:
+        return None
+    parts = []
+    for i in range(1, rec_count + 1):
+        buf = data[spans[i][0] : spans[i][1]]
+        num = 0
+        for v in buf[-4:]:
+            if v & 0x80:
+                num = 0
+            num = (num << 7) | (v & 0x7F)
+        if 0 < num < len(buf):
+            buf = buf[:-num]
+            buf = buf[: -((buf[-1] & 3) + 1)]
+        parts.append(buf)
+    return b"".join(parts)
+
+
+def _eszett_markers_match_articles(
+    data: bytes,
+    spans: list[tuple[int, int]],
+    header_index: int,
+    hdr: dict[str, int],
+    units: list[int],
+    needle: bytes,
+    repl: bytes,
+) -> bool:
+    """True when dropping the extra s turns the key into the article headword."""
+    rawml = _rawml(data, spans)
+    if rawml is None:
+        return False
+    matched = 0
+    for i in range(header_index + 1, header_index + 1 + hdr["count"]):
+        rec = data[spans[i][0] : spans[i][1]]
+        ih = _indx_header(rec)
+        if not ih:
+            continue
+        idxt = ih["start"]
+        positions = [struct.unpack_from(">H", rec, idxt + 4 + 2 * j)[0] for j in range(ih["count"])]
+        positions.append(idxt)
+        for j in range(ih["count"]):
+            chunk = rec[positions[j] : positions[j + 1]]
+            if not chunk or needle not in chunk[: 1 + chunk[0]]:
+                continue
+            ln = chunk[0]
+            label = chunk[1 : 1 + ln].replace(needle, repl)
+            text = "".join("" if units[b] == 0 else chr(units[b] if b != needle[1] else 0xDF) for b in label)
+            rest = chunk[1 + ln :]
+            if not rest or rest[0] != 3 or "ß" not in text:
+                return False
+            pos = _text_vwi(rest, 1)
+            m = re.search(br"<b>([^<]{1,90})</b>", rawml[pos : pos + 220])
+            if not m or m.group(1).decode("utf-8", "replace") != text:
+                return False
+            matched += 1
+            if matched >= 5:
+                return True
+    return matched >= 3
+
+
+def _strip_eszett_marker(
+    data: bytearray,
+    spans: list[tuple[int, int]],
+    header_index: int,
+    hdr: dict[str, int],
+    needle: bytes,
+    repl: bytes,
+) -> int:
+    fixed = 0
+    for i in range(header_index + 1, header_index + 1 + hdr["count"]):
+        start, end = spans[i]
+        rec = bytearray(data[start:end])
+        ih = _indx_header(rec)
+        if not ih:
+            continue
+        idxt = ih["start"]
+        count = ih["count"]
+        positions = [struct.unpack_from(">H", rec, idxt + 4 + 2 * j)[0] for j in range(count)]
+        positions.append(idxt)
+        entries: list[bytes] = []
+        changed = False
+        for j in range(count):
+            chunk = bytes(rec[positions[j] : positions[j + 1]])
+            if j == count - 1:
+                chunk = chunk.rstrip(b"\x00")
+            if not chunk or needle not in chunk[: 1 + chunk[0]]:
+                entries.append(chunk)
+                continue
+            ln = chunk[0]
+            label = chunk[1 : 1 + ln]
+            n = label.count(needle)
+            if not n:
+                entries.append(chunk)
+                continue
+            label = label.replace(needle, repl)
+            ln -= (len(needle) - len(repl)) * n
+            entries.append(bytes((ln,)) + label + chunk[1 + chunk[0] :])
+            fixed += n
+            changed = True
+        if not changed:
+            continue
+        blob = b"".join(entries)
+        first = positions[0]
+        if first + len(blob) > idxt:
+            raise SystemExit("Kindle index record overflow while repairing ß")
+        rec[first : first + len(blob)] = blob
+        rec[first + len(blob) : idxt] = b"\x00" * (idxt - first - len(blob))
+        off = first
+        for j, ent in enumerate(entries):
+            struct.pack_into(">H", rec, idxt + 4 + 2 * j, off)
+            off += len(ent)
+        data[start:end] = rec
+    return fixed
 
 
 def main() -> None:
@@ -277,6 +472,18 @@ def main() -> None:
     kindlegen = Path(os.environ.get("KINDLEGEN_BIN", "/tmp/kindlegen"))
     work.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    if "--repair-only" in sys.argv:
+        for mobi in sorted(out_dir.glob("*.mobi")):
+            print(f"==== {mobi.name} ====")
+            repair_kindle_ordt(mobi)
+        lines = []
+        for p in sorted(out_dir.glob("*.mobi")):
+            h = hashlib.sha256(p.read_bytes()).hexdigest()
+            lines.append(f"{h}  {p.name}\n")
+        (out_dir / "SHA256SUMS").write_text("".join(lines), encoding="utf-8")
+        print("DONE")
+        return
 
     only = sys.argv[2:] if len(sys.argv) > 2 else list(PACKS)
     for stem in only:
