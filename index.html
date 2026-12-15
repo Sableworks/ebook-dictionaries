@@ -6,7 +6,7 @@
     <title>E-Ink Dictionaries — Sableworks</title>
     <meta
       name="description"
-      content="Free offline bilingual dictionaries for PocketBook (.dic) and Kindle (.mobi): English, German, French, and Spanish ↔ Polish. Lexical content CC BY-SA."
+      content="Free offline bilingual dictionaries for PocketBook (.dic), Kindle (.mobi), and Kobo: English, German, French, and Spanish ↔ Polish. Lexical content CC BY-SA."
     />
     <link rel="canonical" href="https://sableworks.github.io/ebook-dictionaries/" />
     <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="E-Ink Dictionaries — Sableworks" />
     <meta
       property="og:description"
-      content="PocketBook and Kindle dictionary packs — English, German, French, Spanish ↔ Polish. Offline long-press lookup. Lexical data CC BY-SA."
+      content="PocketBook, Kindle, and Kobo dictionary packs — English, German, French, Spanish ↔ Polish. Offline long-press lookup. Lexical data CC BY-SA."
     />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary" />
@@ -54,15 +54,17 @@
         <p class="hero-sub">Lookup while you read, not at a desk.</p>
         <p class="hero-lead">
           Free offline bilingual dictionaries for
-          <strong>PocketBook</strong> (<code>.dic</code>) and
-          <strong>Kindle</strong> (<code>.mobi</code>) — English, German, French,
-          and Spanish ↔ Polish. Packaged by Sableworks for long-press lookup while
-          reading.
+          <strong>PocketBook</strong> (<code>.dic</code>),
+          <strong>Kindle</strong> (<code>.mobi</code>), and
+          <strong>Kobo</strong> — English, German, French, and Spanish ↔ Polish.
+          Packaged by Sableworks for long-press lookup while reading.
         </p>
         <p class="hero-actions">
           <a class="text-link" href="#pocketbook">PocketBook</a>
           <span aria-hidden="true"> · </span>
           <a class="text-link" href="#kindle">Kindle</a>
+          <span aria-hidden="true"> · </span>
+          <a class="text-link" href="#kobo">Kobo</a>
           <span aria-hidden="true"> · </span>
           <a
             class="text-link"
@@ -74,188 +76,254 @@
         </p>
       </section>
 
-      <section class="section" id="pocketbook" aria-labelledby="pocketbook-title">
+      <section class="section" id="packs" aria-labelledby="packs-title">
         <header class="section-header">
-          <p class="eyebrow">01 — PocketBook</p>
-          <h2 id="pocketbook-title">PocketBook packs (.dic)</h2>
+          <p class="eyebrow">01 — Languages</p>
+          <h2 id="packs-title">On each reader</h2>
           <p class="section-lead">
+            English, German, French, and Spanish, both ways with Polish, on
+            PocketBook, Kindle, and Kobo. A mark opens that reader’s packs.
+            Word data is
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>.
+          </p>
+        </header>
+
+        <figure class="dict-shot">
+          <img
+            src="photos/dictionaries-haus-house.png"
+            width="702"
+            height="936"
+            alt="Dictionary entries for German Haus and English House."
+          />
+        </figure>
+
+        <table class="dict-matrix">
+          <caption>Both directions with Polish</caption>
+          <thead>
+            <tr>
+              <th scope="col">Language</th>
+              <th scope="col"><a href="#pocketbook">PocketBook</a></th>
+              <th scope="col"><a href="#kindle">Kindle</a></th>
+              <th scope="col"><a href="#kobo">Kobo</a></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">English</th>
+              <td><a class="dict-mark" href="#pocketbook" aria-label="English dictionaries for PocketBook">✓</a></td>
+              <td><a class="dict-mark" href="#kindle" aria-label="English dictionaries for Kindle">✓</a></td>
+              <td><a class="dict-mark" href="#kobo" aria-label="English dictionaries for Kobo">✓</a></td>
+            </tr>
+            <tr>
+              <th scope="row">German</th>
+              <td><a class="dict-mark" href="#pocketbook" aria-label="German dictionaries for PocketBook">✓</a></td>
+              <td><a class="dict-mark" href="#kindle" aria-label="German dictionaries for Kindle">✓</a></td>
+              <td><a class="dict-mark" href="#kobo" aria-label="German dictionaries for Kobo">✓</a></td>
+            </tr>
+            <tr>
+              <th scope="row">French</th>
+              <td><a class="dict-mark" href="#pocketbook" aria-label="French dictionaries for PocketBook">✓</a></td>
+              <td><a class="dict-mark" href="#kindle" aria-label="French dictionaries for Kindle">✓</a></td>
+              <td><a class="dict-mark" href="#kobo" aria-label="French dictionaries for Kobo">✓</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Spanish</th>
+              <td><a class="dict-mark" href="#pocketbook" aria-label="Spanish dictionaries for PocketBook">✓</a></td>
+              <td><a class="dict-mark" href="#kindle" aria-label="Spanish dictionaries for Kindle">✓</a></td>
+              <td><a class="dict-mark" href="#kobo" aria-label="Spanish dictionaries for Kobo">✓</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="reader-switch" role="tablist" aria-label="Reader">
+          <a class="platform-btn" href="#pocketbook" data-reader="pocketbook">PocketBook</a>
+          <a class="platform-btn" href="#kindle" data-reader="kindle">Kindle</a>
+          <a class="platform-btn" href="#kobo" data-reader="kobo">Kobo</a>
+        </div>
+
+        <div class="reader-panel" id="pocketbook" data-reader-panel="pocketbook">
+          <h3 class="reader-title">PocketBook packs (.dic)</h3>
+          <p>
             Native SDIC packs for PocketBook (Verse and similar). Regular forms
             rely on device stemming; irregular forms stay explicit.
-            Lexical content
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>
-            — see <a href="ATTRIBUTION.md">ATTRIBUTION.md</a>.
           </p>
-        </header>
-
-        <figure class="dict-shot">
-          <img
-            src="photos/dictionaries-haus-house.png"
-            width="702"
-            height="936"
-            alt="Dictionary entries for German Haus and English House."
-          />
-        </figure>
-
-        <div class="callout">
-          Install: copy into <code>system/dictionaries</code> (hidden folder).
-          Search <code>sable</code>, <code>credits</code>, or <code>license</code>
-          for the pack signature. Checksums:
-          <a href="dictionaries/pocketbook/SHA256SUMS">SHA256SUMS</a>.
-        </div>
-
-        <div class="dl-grid">
-          <a class="dl-card" href="dictionaries/pocketbook/Angielsko-Polski.dic">
-            <strong>English → Polish</strong>
-            <p class="meta">Angielsko-Polski.dic · ~140k entries · 4.0 MB</p>
-            <span class="project-link">Download .dic</span>
-          </a>
-          <a class="dl-card" href="dictionaries/pocketbook/Polsko-Angielski.dic">
-            <strong>Polish → English</strong>
-            <p class="meta">Polsko-Angielski.dic · ~243k entries · 6.5 MB</p>
-            <span class="project-link">Download .dic</span>
-          </a>
-          <a class="dl-card" href="dictionaries/pocketbook/Niemiecko-Polski.dic">
-            <strong>German → Polish</strong>
-            <p class="meta">Niemiecko-Polski.dic · ~171k entries · 5.6 MB</p>
-            <span class="project-link">Download .dic</span>
-          </a>
-          <a class="dl-card" href="dictionaries/pocketbook/Polsko-Niemiecki.dic">
-            <strong>Polish → German</strong>
-            <p class="meta">Polsko-Niemiecki.dic · ~206k entries · 6.2 MB</p>
-            <span class="project-link">Download .dic</span>
-          </a>
-          <a class="dl-card" href="dictionaries/pocketbook/Francusko-Polski.dic">
-            <strong>French → Polish</strong>
-            <p class="meta">Francusko-Polski.dic · ~98k entries · 2.3 MB</p>
-            <span class="project-link">Download .dic</span>
-          </a>
-          <a class="dl-card" href="dictionaries/pocketbook/Polsko-Francuski.dic">
-            <strong>Polish → French</strong>
-            <p class="meta">Polsko-Francuski.dic · ~127k entries · 3.3 MB</p>
-            <span class="project-link">Download .dic</span>
-          </a>
-          <a class="dl-card" href="dictionaries/pocketbook/Hiszpansko-Polski.dic">
-            <strong>Spanish → Polish</strong>
-            <p class="meta">Hiszpansko-Polski.dic · ~255k entries · 3.3 MB</p>
-            <span class="project-link">Download .dic</span>
-          </a>
-          <a class="dl-card" href="dictionaries/pocketbook/Polsko-Hiszpanski.dic">
-            <strong>Polish → Spanish</strong>
-            <p class="meta">Polsko-Hiszpanski.dic · ~142k entries · 3.7 MB</p>
-            <span class="project-link">Download .dic</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="section" id="kindle" aria-labelledby="kindle-title">
-        <header class="section-header">
-          <p class="eyebrow">02 — Kindle</p>
-          <h2 id="kindle-title">Kindle packs (.mobi)</h2>
-          <p class="section-lead">
-            Sideload dictionaries for Kindle Paperwhite and other Kindle e-ink
-            devices. Same language pairs; word forms included so long-press
-            lookup works without a second search.
-          </p>
-        </header>
-
-        <figure class="dict-shot">
-          <img
-            src="photos/dictionaries-haus-house.png"
-            width="702"
-            height="936"
-            alt="Dictionary entries for German Haus and English House."
-          />
-        </figure>
-
-        <div class="callout">
-          Install: copy the <code>.mobi</code> into
-          <code>documents/dictionaries/</code> over USB (not Send-to-Kindle).
-          Then long-press a word and pick the dictionary in the lookup card.
-          Newer 2024+ Kindles on Mac may need OpenMTP or Amazon’s USB file
-          manager. Checksums:
-          <a href="dictionaries/kindle/SHA256SUMS">SHA256SUMS</a>.
-        </div>
-
-        <div class="dl-grid" id="kindle-downloads">
-          <a class="dl-card" href="dictionaries/kindle/Angielsko-Polski.mobi">
-            <strong>English → Polish</strong>
-            <p class="meta">Angielsko-Polski.mobi · ~53 MB</p>
-            <span class="project-link">Download .mobi</span>
-          </a>
-          <a class="dl-card" href="dictionaries/kindle/Polsko-Angielski.mobi">
-            <strong>Polish → English</strong>
-            <p class="meta">Polsko-Angielski.mobi · ~48 MB</p>
-            <span class="project-link">Download .mobi</span>
-          </a>
-          <a class="dl-card" href="dictionaries/kindle/Niemiecko-Polski.mobi">
-            <strong>German → Polish</strong>
-            <p class="meta">Niemiecko-Polski.mobi · ~69 MB</p>
-            <span class="project-link">Download .mobi</span>
-          </a>
-          <a class="dl-card" href="dictionaries/kindle/Polsko-Niemiecki.mobi">
-            <strong>Polish → German</strong>
-            <p class="meta">Polsko-Niemiecki.mobi · ~82 MB</p>
-            <span class="project-link">Download .mobi</span>
-          </a>
-          <a class="dl-card" href="dictionaries/kindle/Francusko-Polski.mobi">
-            <strong>French → Polish</strong>
-            <p class="meta">Francusko-Polski.mobi · ~42 MB</p>
-            <span class="project-link">Download .mobi</span>
-          </a>
-          <a class="dl-card" href="dictionaries/kindle/Polsko-Francuski.mobi">
-            <strong>Polish → French</strong>
-            <p class="meta">Polsko-Francuski.mobi · ~62 MB</p>
-            <span class="project-link">Download .mobi</span>
-          </a>
-          <a class="dl-card" href="dictionaries/kindle/Hiszpansko-Polski.mobi">
-            <strong>Spanish → Polish</strong>
-            <p class="meta">Hiszpansko-Polski.mobi · ~83 MB</p>
-            <span class="project-link">Download .mobi</span>
-          </a>
-          <a class="dl-card" href="dictionaries/kindle/Polsko-Hiszpanski.mobi">
-            <strong>Polish → Spanish</strong>
-            <p class="meta">Polsko-Hiszpanski.mobi · ~67 MB</p>
-            <span class="project-link">Download .mobi</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="section prose" id="install" aria-labelledby="install-title">
-        <header class="section-header">
-          <p class="eyebrow">03 — Install</p>
-          <h2 id="install-title">Quick setup</h2>
-        </header>
-        <p><strong>PocketBook</strong></p>
-        <ol class="install">
-          <li>
-            Show hidden files — Mac: <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd>;
+          <div class="callout">
+            Install: show hidden files, copy into <code>system/dictionaries</code>,
+            eject, then select the dictionary on long-press lookup.
+            Mac: <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd>.
             Windows: File Explorer → View → Hidden items.
-          </li>
-          <li>Copy <code>.dic</code> files into <code>system/dictionaries</code>.</li>
-          <li>Eject USB, then select the dictionary on long-press lookup.</li>
-        </ol>
-        <p><strong>Kindle (e-ink)</strong></p>
-        <ol class="install">
-          <li>Connect the Kindle with a USB <em>data</em> cable.</li>
-          <li>
-            Copy the <code>.mobi</code> into
-            <code>documents/dictionaries/</code> (create the folder if needed).
-          </li>
-          <li>
-            Open a book, long-press a word, tap the dictionary name, and choose
-            the new pack.
-          </li>
-        </ol>
-        <p>
-          Custom Kindle dictionaries work on physical Kindle e-readers. They do
-          not work via Send-to-Kindle email/cloud conversion, and are not
-          supported in the phone/tablet Kindle apps.
+            Checksums: <a href="dictionaries/pocketbook/SHA256SUMS">SHA256SUMS</a>.
+          </div>
+          <div class="dl-grid">
+            <a class="dl-card" href="dictionaries/pocketbook/Angielsko-Polski.dic">
+              <strong>English → Polish</strong>
+              <p class="meta">Angielsko-Polski.dic · ~140k entries · 4.0 MB</p>
+              <span class="project-link">Download .dic</span>
+            </a>
+            <a class="dl-card" href="dictionaries/pocketbook/Polsko-Angielski.dic">
+              <strong>Polish → English</strong>
+              <p class="meta">Polsko-Angielski.dic · ~243k entries · 6.5 MB</p>
+              <span class="project-link">Download .dic</span>
+            </a>
+            <a class="dl-card" href="dictionaries/pocketbook/Niemiecko-Polski.dic">
+              <strong>German → Polish</strong>
+              <p class="meta">Niemiecko-Polski.dic · ~171k entries · 5.6 MB</p>
+              <span class="project-link">Download .dic</span>
+            </a>
+            <a class="dl-card" href="dictionaries/pocketbook/Polsko-Niemiecki.dic">
+              <strong>Polish → German</strong>
+              <p class="meta">Polsko-Niemiecki.dic · ~206k entries · 6.2 MB</p>
+              <span class="project-link">Download .dic</span>
+            </a>
+            <a class="dl-card" href="dictionaries/pocketbook/Francusko-Polski.dic">
+              <strong>French → Polish</strong>
+              <p class="meta">Francusko-Polski.dic · ~98k entries · 2.3 MB</p>
+              <span class="project-link">Download .dic</span>
+            </a>
+            <a class="dl-card" href="dictionaries/pocketbook/Polsko-Francuski.dic">
+              <strong>Polish → French</strong>
+              <p class="meta">Polsko-Francuski.dic · ~127k entries · 3.3 MB</p>
+              <span class="project-link">Download .dic</span>
+            </a>
+            <a class="dl-card" href="dictionaries/pocketbook/Hiszpansko-Polski.dic">
+              <strong>Spanish → Polish</strong>
+              <p class="meta">Hiszpansko-Polski.dic · ~255k entries · 3.3 MB</p>
+              <span class="project-link">Download .dic</span>
+            </a>
+            <a class="dl-card" href="dictionaries/pocketbook/Polsko-Hiszpanski.dic">
+              <strong>Polish → Spanish</strong>
+              <p class="meta">Polsko-Hiszpanski.dic · ~142k entries · 3.7 MB</p>
+              <span class="project-link">Download .dic</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="reader-panel" id="kindle" data-reader-panel="kindle" hidden>
+          <h3 class="reader-title">Kindle packs (.mobi)</h3>
+          <p>
+            Sideload dictionaries for Kindle e-ink readers. Word forms are
+            included so long-press lookup works without a second search.
+          </p>
+          <div class="callout">
+            Install: copy the <code>.mobi</code> into
+            <code>documents/dictionaries/</code> over USB, then long-press a word
+            and pick the dictionary. Send-to-Kindle and the phone or tablet apps
+            do not load these packs. Newer 2024+ Kindles on Mac may need OpenMTP
+            or Amazon’s USB file manager.
+            Checksums: <a href="dictionaries/kindle/SHA256SUMS">SHA256SUMS</a>.
+          </div>
+          <div class="dl-grid">
+            <a class="dl-card" href="dictionaries/kindle/Angielsko-Polski.mobi">
+              <strong>English → Polish</strong>
+              <p class="meta">Angielsko-Polski.mobi · ~53 MB</p>
+              <span class="project-link">Download .mobi</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kindle/Polsko-Angielski.mobi">
+              <strong>Polish → English</strong>
+              <p class="meta">Polsko-Angielski.mobi · ~48 MB</p>
+              <span class="project-link">Download .mobi</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kindle/Niemiecko-Polski.mobi">
+              <strong>German → Polish</strong>
+              <p class="meta">Niemiecko-Polski.mobi · ~69 MB</p>
+              <span class="project-link">Download .mobi</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kindle/Polsko-Niemiecki.mobi">
+              <strong>Polish → German</strong>
+              <p class="meta">Polsko-Niemiecki.mobi · ~82 MB</p>
+              <span class="project-link">Download .mobi</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kindle/Francusko-Polski.mobi">
+              <strong>French → Polish</strong>
+              <p class="meta">Francusko-Polski.mobi · ~42 MB</p>
+              <span class="project-link">Download .mobi</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kindle/Polsko-Francuski.mobi">
+              <strong>Polish → French</strong>
+              <p class="meta">Polsko-Francuski.mobi · ~62 MB</p>
+              <span class="project-link">Download .mobi</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kindle/Hiszpansko-Polski.mobi">
+              <strong>Spanish → Polish</strong>
+              <p class="meta">Hiszpansko-Polski.mobi · ~83 MB</p>
+              <span class="project-link">Download .mobi</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kindle/Polsko-Hiszpanski.mobi">
+              <strong>Polish → Spanish</strong>
+              <p class="meta">Polsko-Hiszpanski.mobi · ~67 MB</p>
+              <span class="project-link">Download .mobi</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="reader-panel" id="kobo" data-reader-panel="kobo" hidden>
+          <h3 class="reader-title">Kobo and Tolino packs</h3>
+          <p>
+            Dictionary zips for Kobo firmware 4.24 or newer. Current Tolino
+            devices read the same file after a rename. Kobo picks the dictionary
+            from the filename, so each pack stays <code>dicthtml-de-pl.zip</code>
+            and the same pattern for the other pairs.
+          </p>
+          <div class="callout">
+            Install: copy the zip into <code>.kobo/custom-dict/</code> over USB.
+            Do not unzip it. Create the folder if it is missing. On Tolino,
+            rename the <code>dicthtml-</code> prefix to <code>dicthtmlos-</code>
+            before ejecting. The pack is listed under Language and dictionaries
+            with “(Custom)” after the language pair.
+            Checksums: <a href="dictionaries/kobo/SHA256SUMS">SHA256SUMS</a>.
+          </div>
+          <div class="dl-grid">
+            <a class="dl-card" href="dictionaries/kobo/dicthtml-en-pl.zip">
+              <strong>English → Polish</strong>
+              <p class="meta">dicthtml-en-pl.zip · ~140k entries · 4.8 MB</p>
+              <span class="project-link">Download Kobo zip</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kobo/dicthtml-pl-en.zip">
+              <strong>Polish → English</strong>
+              <p class="meta">dicthtml-pl-en.zip · ~243k entries · 8.5 MB</p>
+              <span class="project-link">Download Kobo zip</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kobo/dicthtml-de-pl.zip">
+              <strong>German → Polish</strong>
+              <p class="meta">dicthtml-de-pl.zip · ~171k entries · 6.5 MB</p>
+              <span class="project-link">Download Kobo zip</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kobo/dicthtml-pl-de.zip">
+              <strong>Polish → German</strong>
+              <p class="meta">dicthtml-pl-de.zip · ~206k entries · 7.3 MB</p>
+              <span class="project-link">Download Kobo zip</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kobo/dicthtml-fr-pl.zip">
+              <strong>French → Polish</strong>
+              <p class="meta">dicthtml-fr-pl.zip · ~98k entries · 2.9 MB</p>
+              <span class="project-link">Download Kobo zip</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kobo/dicthtml-pl-fr.zip">
+              <strong>Polish → French</strong>
+              <p class="meta">dicthtml-pl-fr.zip · ~127k entries · 4.2 MB</p>
+              <span class="project-link">Download Kobo zip</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kobo/dicthtml-es-pl.zip">
+              <strong>Spanish → Polish</strong>
+              <p class="meta">dicthtml-es-pl.zip · ~255k entries · 4.5 MB</p>
+              <span class="project-link">Download Kobo zip</span>
+            </a>
+            <a class="dl-card" href="dictionaries/kobo/dicthtml-pl-es.zip">
+              <strong>Polish → Spanish</strong>
+              <p class="meta">dicthtml-pl-es.zip · ~142k entries · 4.8 MB</p>
+              <span class="project-link">Download Kobo zip</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="dict-request">
+          Missing a language or a reader?
+          <a href="mailto:blumek13@gmail.com?subject=Dictionary%20request">blumek13@gmail.com</a>
         </p>
       </section>
-
       <section class="section prose" id="sources" aria-labelledby="sources-title">
         <header class="section-header">
-          <p class="eyebrow">04 — License</p>
+          <p class="eyebrow">02 — License</p>
           <h2 id="sources-title">Sources &amp; CC BY-SA</h2>
         </header>
         <p>
@@ -285,7 +353,7 @@
 
       <section class="section support" id="support" aria-labelledby="support-title">
         <header class="section-header">
-          <p class="eyebrow">05 — Support</p>
+          <p class="eyebrow">03 — Support</p>
           <h2 id="support-title">If this helped you grow with me</h2>
           <p class="section-lead">
             I’m one person learning in public. Every Ko-fi is noticed — it

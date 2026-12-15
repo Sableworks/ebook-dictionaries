@@ -18,11 +18,19 @@
 
   document.querySelectorAll("[data-gallery]").forEach(initGallery);
   bindLatestRelease();
+  bindReaderSwitch();
 
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener("click", function (event) {
       var id = link.getAttribute("href");
       if (!id || id === "#") return;
+      var reader = id.slice(1);
+      if (isReader(reader)) {
+        event.preventDefault();
+        history.pushState(null, "", id);
+        showReader(reader, true);
+        return;
+      }
       var target = document.querySelector(id);
       if (!target) return;
       event.preventDefault();
@@ -35,6 +43,40 @@
 
   function prefersReducedMotion() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function isReader(name) {
+    return name === "pocketbook" || name === "kindle" || name === "kobo";
+  }
+
+  function showReader(name, scroll) {
+    if (!isReader(name)) name = "pocketbook";
+    document.querySelectorAll("[data-reader-panel]").forEach(function (panel) {
+      panel.hidden = panel.getAttribute("data-reader-panel") !== name;
+    });
+    document.querySelectorAll("[data-reader]").forEach(function (link) {
+      var on = link.getAttribute("data-reader") === name;
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+    if (!scroll) return;
+    var panel = document.getElementById(name);
+    if (!panel) return;
+    panel.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
+  }
+
+  function bindReaderSwitch() {
+    if (!document.querySelector("[data-reader-panel]")) return;
+    var initial = location.hash.replace("#", "");
+    showReader(isReader(initial) ? initial : "pocketbook", false);
+    window.addEventListener("hashchange", function () {
+      var name = location.hash.replace("#", "");
+      if (!isReader(name)) return;
+      showReader(name, true);
+    });
   }
 
   function bindLatestRelease() {
