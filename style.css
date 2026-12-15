@@ -236,6 +236,19 @@ a:hover {
   border-bottom-color: var(--accent);
 }
 
+.dict-shot {
+  width: min(100%, 20rem);
+  margin: 0 0 1.75rem;
+  border: 1px solid var(--line);
+  background: #0b0b0a;
+}
+
+.dict-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: 1fr;
